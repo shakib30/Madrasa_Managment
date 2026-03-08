@@ -1,0 +1,28 @@
+{
+    "hindsiliguripdf": {
+        "normal": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/hindsiliguripdf_normal_11514e49bf3505cc4e979e39bf8313a4",
+        "bold": "hindsiliguripdf_bold_c25f8618f5e68a5cbfb6a73c23c7054c"
+    },
+    "tirobanglapdf": {
+        "normal": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/tirobanglapdf_normal_2ce8b9c2a9b80f7298dbb8eec509a428",
+        "bold": "tirobanglapdf_bold_2ce8b9c2a9b80f7298dbb8eec509a428"
+    },
+    "hind siliguri": {
+        "300": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/hind_siliguri_300_5538573b1beb641e810c65a9a128b565",
+        "normal": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/hind_siliguri_normal_15b9b61605e9fff824911b45ac85b7ed",
+        "500": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/hind_siliguri_500_81810ebfedbbf531fc9a3fba3c6413ce",
+        "600": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/hind_siliguri_600_30ea921696e11a259eed574d1878d8d4",
+        "bold": "hind_siliguri_bold_f0ff0e518faa51de1d4138edccfee6eb"
+    },
+    "tiro bangla": {
+        "italic": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/tiro_bangla_italic_9d28690bd5f68b1020b383a9b72f0efb",
+        "normal": "tiro_bangla_normal_7d3dde588c7545a84681c8b8d4c5dda0"
+    },
+    "tirobangla": {
+        "normal": "tirobangla_normal_2ce8b9c2a9b80f7298dbb8eec509a428"
+    },
+    "solaimanlipi": {
+        "normal": "D:\\Download\\Script\\madrasa-management\\storage\\fonts\/solaimanlipi_normal_ecbf437d2634db86a7b9dc9170741a0d",
+        "bold": "solaimanlipi_bold_8f3f6d5edb3d0dba4c51375027096d3b"
+    }
+}
