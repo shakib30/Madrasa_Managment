@@ -11,11 +11,9 @@
 
 </div>
 
----
+An advanced, dynamic, and comprehensive Madrasa Management System built with the **Laravel** framework.
 
-An advanced, dynamic, and comprehensive Madrasa Management System built with the **Laravel** framework. This system is designed to streamline administrative tasks, student management, and staff recruitment with ease.
-
-একটি আধুনিক, ডাইনামিক এবং পূর্ণাঙ্গ মাদরাসা ম্যানেজমেন্ট সিস্টেম যা **Laravel** ফ্রেমওয়ার্ক ব্যবহার করে তৈরি। এটি মাদরাসার প্রশাসনিক কাজ, শিক্ষার্থী ব্যবস্থাপনা এবং স্টাফ নিয়োগ প্রক্রিয়াকে সহজ ও গতিশীল করার জন্য ডিজাইন করা হয়েছে।
+একটি আধুনিক, ডাইনামিক এবং পূর্ণাঙ্গ মাদরাসা ম্যানেজমেন্ট সিস্টেম যা **Laravel** ফ্রেমওয়ার্ক ব্যবহার করে তৈরি।
 
 ---
 
@@ -39,120 +37,168 @@ An advanced, dynamic, and comprehensive Madrasa Management System built with the
 - **Backend:** Laravel 10+ (PHP 8.1+)
 - **Frontend:** Blade, Bootstrap 5, jQuery
 - **Database:** MySQL 5.7+
-- **Build Tools:** Composer, Vite
+- **Build Tools:** Composer, Vite/npm
+
+---
+
+## ⚠️ গুরুত্বপূর্ণ: `vendor` ও `public/build` ফোল্ডার GitHub এ নেই!
+
+GitHub এ নিচের ফোল্ডারগুলো ইচ্ছাকৃতভাবে রাখা হয়নি (`.gitignore` দ্বারা বাদ দেওয়া):
+
+| ফোল্ডার | কী থাকে | কেন বাদ দেওয়া |
+|---|---|---|
+| `vendor/` | PHP library files (Composer) | অনেক বড়, প্রতিটি সার্ভারে আলাদাভাবে তৈরি হয় |
+| `public/build/` | Compiled CSS/JS assets (Vite) | Build করার পর তৈরি হয় |
+| `node_modules/` | JS packages (npm) | সার্ভারে দরকার নেই, শুধু build করতে লাগে |
+
+**আপনার পরিবেশ অনুযায়ী নিচে সমাধান দেওয়া হয়েছে।**
 
 ---
 
 ## 🚀 Installation Guide (ইন্সটলেশন নির্দেশিকা)
 
-> **💡 Important:** This system includes a **built-in Web Installer** (ওয়েব ইন্সটলার)! You do **NOT** need to run any terminal commands manually. Just upload your files and visit your site — the installer will guide you through everything automatically.
+> **💡 সুখবর:** এই সিস্টেমে **Built-in Web Installer** রয়েছে! ফাইল আপলোড করে `/install` ভিজিট করলেই ডেটাবেস সেটআপ, key generate, migration সব অটো হয়ে যাবে।
 
 ---
 
-### ✅ Method 1 — Shared Hosting (সহজতম পদ্ধতি)
+## 🌐 পরিস্থিতি ১: শেয়ারড হোস্টিং — টার্মিনাল নেই
 
-**শেয়ারড হোস্টিং এ মাত্র ৩টি ধাপে সেটআপ করুন:**
+শেয়ারড হোস্টিংয়ে সাধারণত SSH/Terminal থাকে না। এক্ষেত্রে **লোকাল পিসিতে** সব তৈরি করে আপলোড দিতে হবে।
 
-#### ধাপ ১: ফাইল আপলোড
+### 📋 ধাপগুলো:
 
-1. এই রিপোজিটরি থেকে **ZIP ডাউনলোড** করুন অথবা `git clone` করুন।
-2. প্রজেক্টের সমস্ত ফাইল (ভেতরের সব কিছু সহ) **cPanel → File Manager** ব্যবহার করে আপনার `public_html` এ আপলোড করুন।
-   > **গুরুত্বপূর্ণ:** `public` ফোল্ডারের **ভেতরের** সব ফাইল (`index.php`, `htaccess` ইত্যাদি) সরাসরি `public_html` এ নিয়ে আসুন। বাকি সব ফাইল (`app`, `config`, `routes` ইত্যাদি) আলাদাভাবে `public_html` এর পাশে একটি বড় ফোল্ডারে রাখুন।
-   >
-   > **অথবা সহজ পদ্ধতি:** হোস্টিং এ যদি সাব-ডোমেইন ব্যবহার করেন, তাহলে সেই ডোমেইনের `Document Root` সরাসরি প্রজেক্টের `public` ফোল্ডারে পয়েন্ট করে দিন।
-3. `public/index.php` ফাইলটি ওপেন করুন এবং পাথ আপডেট করুন (যদি প্রয়োজন হয়):
-   ```php
-   // Before
-   require __DIR__.'/../vendor/autoload.php';
-   // After (প্রজেক্ট যদি public_html এর এক ফোল্ডার উপরে থাকে)
-   require __DIR__.'/../../vendor/autoload.php';
-   ```
+**ধাপ ১: লোকাল পিসিতে প্রজেক্ট ডাউনলোড করুন**
+```bash
+git clone https://github.com/shakib30/Madrasa_Managment.git
+cd Madrasa_Managment
+```
 
-#### ধাপ ২: ওয়েব ইন্সটলার চালান 🧙
+**ধাপ ২: `vendor` ফোল্ডার তৈরি করুন (Composer দিয়ে)**
 
-আপনার ডোমেইনে ভিজিট করুন, ইন্সটলার উইজার্ড স্বয়ংক্রিয়ভাবে চালু হবে:
+লোকাল পিসিতে [Composer](https://getcomposer.org/download/) ইন্সটল থাকলে:
+```bash
+composer install --no-dev --optimize-autoloader
+```
+> এই কমান্ড চালালে `vendor/` ফোল্ডার তৈরি হবে।
 
+**ধাপ ৩: CSS/JS Build করুন (npm দিয়ে)**
+
+লোকাল পিসিতে [Node.js](https://nodejs.org/) ইন্সটল থাকলে:
+```bash
+npm install
+npm run build
+```
+> এই কমান্ড চালালে `public/build/` ফোল্ডার তৈরি হবে।
+
+**ধাপ ৪: হোস্টিংয়ে আপলোড করুন**
+
+এখন সমস্ত ফাইল সহ (vendor ও public/build সহ) ZIP করুন এবং **cPanel → File Manager** দিয়ে আপলোড করুন।
+
+ফোল্ডার স্ট্রাকচার যেভাবে রাখবেন:
+```
+public_html/
+├── index.php          ← public/ ফোল্ডার থেকে নেওয়া
+├── .htaccess          ← public/ ফোল্ডার থেকে নেওয়া
+├── build/             ← public/build/ ফোল্ডার থেকে নেওয়া
+└── madrasa/           ← বাকি সব ফাইল (app, vendor, config, ইত্যাদি)
+    ├── app/
+    ├── vendor/
+    ├── config/
+    └── ...
+```
+
+`public_html/index.php` ফাইলটি ওপেন করে পাথ ঠিক করুন:
+```php
+// এই দুটো লাইন আপডেট করুন:
+require __DIR__.'/madrasa/vendor/autoload.php';
+$app = require_once __DIR__.'/madrasa/bootstrap/app.php';
+```
+
+**ধাপ ৫: ওয়েব ইন্সটলার চালান**
+
+ব্রাউজারে যান:
 ```
 https://yourdomain.com/install
 ```
+ইন্সটলার নিজেই `.env` তৈরি করবে, DB সেটআপ করবে, migrate করবে, Admin তৈরি করবে।
 
-ইন্সটলার উইজার্ড স্বয়ংক্রিয়ভাবে নিম্নলিখিত কাজগুলো করে দেবে:
-- ✅ PHP সার্ভার রিকোয়ারমেন্ট চেক করবে
-- ✅ ফোল্ডার পারমিশন ভেরিফাই করবে
-- ✅ `.env.example` থেকে `.env` ফাইল তৈরি করবে
-- ✅ ডেটাবেস কানেকশন টেস্ট করবে
-- ✅ `APP_KEY` অটো জেনারেট করবে
-- ✅ সমস্ত টেবিল তৈরি করবে (`migrate --seed`)
-- ✅ প্রথম Admin অ্যাকাউন্ট তৈরি করবে
-
-#### ধাপ ৩: স্টোরেজ লিংক ✅
-
-ইন্সটলেশন সম্পন্ন হওয়ার পর একবার এই URL ভিজিট করুন (ছবি এবং ফাইল আপলোড কাজ করার জন্য):
-
+**ধাপ ৬: Storage Link**
 ```
 https://yourdomain.com/storage-link
 ```
 
-**সম্পন্ন! 🎉** এখন আপনার সাইট সম্পূর্ণ কার্যকর।
+**✅ সম্পন্ন!**
 
 ---
 
-### ✅ Method 2 — Local Server (XAMPP / Laragon)
+## 💻 পরিস্থিতি ২: শেয়ারড হোস্টিং — টার্মিনাল/SSH আছে
 
-টার্মিনাল খুলুন এবং নিচের কমান্ডগুলো একে একে রান করুন:
+SSH দিয়ে সার্ভারে ঢুকুন এবং নিচের কমান্ডগুলো রান করুন:
 
 ```bash
-# ১. ক্লোন করুন
+# ১. প্রজেক্ট ক্লোন করুন
+cd ~/         # home directory তে যান
 git clone https://github.com/shakib30/Madrasa_Managment.git
 cd Madrasa_Managment
 
-# ২. ডিপেন্ডেন্সি ইন্সটল করুন
-composer install
+# ২. Composer দিয়ে vendor তৈরি করুন
+composer install --no-dev --optimize-autoloader
+
+# ৩. CSS/JS Build করুন (Node.js থাকলে)
 npm install && npm run build
+# যদি Node.js না থাকে, লোকাল পিসি থেকে public/build ফোল্ডার আপলোড করুন
 
-# ৩. এনভায়রনমেন্ট কনফিগ করুন
-cp .env.example .env
-php artisan key:generate
+# ৪. public ফোল্ডারকে public_html এ লিংক করুন
+# Option A: Symlink (যদি হোস্টিং সাপোর্ট করে)
+ln -s ~/Madrasa_Managment/public ~/public_html
 
-# ৪. .env ফাইলে ডেটাবেস তথ্য দিন (DB_DATABASE, DB_USERNAME, DB_PASSWORD)
-
-# ৫. ডেটাবেস সেটআপ করুন
-php artisan migrate --seed
-
-# ৬. সার্ভার চালু করুন
-php artisan serve
+# Option B: public_html কে Document Root হিসেবে সেট করুন cPanel এ
+# cPanel → Domains → Document Root = ~/Madrasa_Managment/public
 ```
 
-এখন ব্রাউজারে যান: **http://127.0.0.1:8000**
+**ওয়েব ইন্সটলার দিয়ে বাকি সেটআপ:**
+```
+https://yourdomain.com/install
+https://yourdomain.com/storage-link
+```
 
 ---
 
-### ✅ Method 3 — VPS / Cloud Server (Ubuntu + Nginx)
+## 🖥️ পরিস্থিতি ৩: VPS / Cloud Server (Ubuntu + Nginx)
+
+পূর্ণ নিয়ন্ত্রণ আছে, সবচেয়ে সহজ পদ্ধতি:
 
 ```bash
 # ১. সার্ভারে প্রজেক্ট নামান
 cd /var/www
 git clone https://github.com/shakib30/Madrasa_Managment.git
 cd Madrasa_Managment
+
+# ২. PHP dependencies ইন্সটল করুন (vendor/ তৈরি হবে)
 composer install --no-dev --optimize-autoloader
 
-# ২. পারমিশন সেটআপ
+# ৩. JS/CSS Build করুন (public/build/ তৈরি হবে)
+npm install && npm run build
+# Node.js ইন্সটল না থাকলে: apt install nodejs npm
+
+# ৪. ফোল্ডার পারমিশন ঠিক করুন
 sudo chown -R www-data:www-data .
 sudo chmod -R 755 .
 sudo chmod -R 775 storage bootstrap/cache
 
-# ৩. এনভায়রনমেন্ট সেটআপ
+# ৫. Environment সেটআপ করুন
 cp .env.example .env
 php artisan key:generate
 
-# ৪. .env এ ডেটাবেস তথ্য দিন, তারপর মাইগ্রেশন
+# ৬. .env ফাইলে ডেটাবেস তথ্য দিন, তারপর:
 php artisan migrate --seed
 php artisan storage:link
-php artisan config:cache && php artisan route:cache
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
 ```
 
 **Nginx Config (`/etc/nginx/sites-available/madrasa`):**
-
 ```nginx
 server {
     listen 80;
@@ -182,11 +228,65 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ---
 
+## 🔄 নতুন আপডেট / মাইগ্রেশন হ্যান্ডেল করা
+
+> সিস্টেম আপডেট হলে নতুন migration file রান করা দরকার হয়।
+
+### পদ্ধতি ১ — টার্মিনাল সহ (VPS / Hosting with SSH)
+```bash
+git pull origin main
+composer install --no-dev
+npm run build       # যদি CSS/JS পরিবর্তন হয়
+php artisan migrate
+php artisan config:clear
+php artisan cache:clear
+```
+
+### পদ্ধতি ২ — শেয়ারড হোস্টিং, টার্মিনাল নেই (phpMyAdmin)
+
+**cPanel → phpMyAdmin → আপনার ডেটাবেস → SQL ট্যাব**
+
+##### ✅ Staff Table Nullable Columns (v1.1+)
+```sql
+ALTER TABLE `staff`
+  MODIFY `designation` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `phone` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `gender` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `date_of_birth` DATE NULL DEFAULT NULL,
+  MODIFY `address` TEXT NULL DEFAULT NULL,
+  MODIFY `nid` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `education` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `father_name` VARCHAR(255) NULL DEFAULT NULL,
+  MODIFY `mother_name` VARCHAR(255) NULL DEFAULT NULL;
+```
+
+**Route Cache সমস্যা?** `bootstrap/cache/` এর `config.php` ও `routes.php` File Manager থেকে ডিলিট করুন।
+
+### পদ্ধতি ৩ — PHP Script দিয়ে Migration (শেয়ারড হোস্টিং Advanced)
+
+`public/` ফোল্ডারে `run_migrate.php` তৈরি করুন:
+```php
+<?php
+// ⚠️ একবার ব্যবহার করুন, তারপর অবশ্যই ডিলিট করুন!
+define('LARAVEL_START', microtime(true));
+require __DIR__ . '/../vendor/autoload.php';
+$app = require_once __DIR__ . '/../bootstrap/app.php';
+$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+$kernel->call('migrate', ['--force' => true]);
+echo "✅ Migration done!<br>";
+$kernel->call('db:seed', ['--force' => true]);
+echo "✅ Seeding done!";
+```
+
+ব্রাউজারে ভিজিট করুন: `https://yourdomain.com/run_migrate.php`
+
+> ⚠️ **কাজ শেষে অবশ্যই ফাইলটি ডিলিট করুন!**
+
+---
+
 ## ☕ Support & Donations (সমর্থন ও উপহার)
 
 If this project has helped you, feel free to support our work!
-
-যদি এই প্রজেক্টটি আপনার উপকারে আসে এবং সমর্থন করতে চান, নিচের আইডিতে পাঠাতে পারেন। আপনার সমর্থন আমাদের অনুপ্রাণিত করবে।
 
 **Binance ID:** `129723692`
 
